@@ -23,9 +23,21 @@ class automobile{
     }
 
 
+    float get_accelerazione(){
+        return accelerazione;
+    }
+
+    float get_velocita_massima(){
+        return velocita_massima;
+    }
+
     automobile& operator=(const automobile& param);
-    bool operator>(const automobile& macchina);
-    bool operator==(const automobile& macchina);
+    bool operator>(const automobile& macchina)const;
+    bool operator<(const automobile& macchina) const;
+    bool operator==(const automobile& macchina)const;
+    bool operator!=(const automobile& macchina)const;
+    bool operator>=(const automobile& macchina) const;
+    bool operator<=(const automobile& macchina) const;
 };
 
 automobile& automobile::operator=(const automobile& param){
@@ -37,7 +49,7 @@ automobile& automobile::operator=(const automobile& param){
     return *this;
 }
 
-bool automobile::operator>(const automobile& macchina){
+bool automobile::operator>(const automobile& macchina)const{
     if(macchina.velocita_massima < velocita_massima){
         return true;
     } 
@@ -51,11 +63,78 @@ bool automobile::operator>(const automobile& macchina){
     return false;
 }
 
-bool automobile::operator==(const automobile& macchina){
+bool automobile::operator==(const automobile& macchina)const{
     if(accelerazione == macchina.accelerazione && velocita_massima == macchina.velocita_massima){
         return true;
     }
-    
+    return false;
+}
+
+bool automobile::operator!=(const automobile& macchina) const{
+    return !(*this == macchina);
+}
+
+bool automobile::operator<(const automobile& macchina) const{
+    return *this > macchina;
+}
+
+bool automobile::operator>=(const automobile& macchina) const{
+    if(velocita_massima > macchina.velocita_massima){
+        return true;
+    }
+
+    else if(velocita_massima == macchina.velocita_massima && accelerazione >= macchina.accelerazione){
+        return true;
+    }
 
     return false;
+}
+
+bool automobile::operator>=(const automobile& macchina) const{
+    return (*this > macchina) || (*this ==macchina);
+}
+
+
+
+bool automobile::operator<=(const automobile& macchina) const{
+    return (*this < macchina) || (*this == macchina);
+}
+
+
+bool automobile::operator<=(const automobile& macchina) const{
+    if(velocita_massima < macchina.velocita_massima){
+        return true;
+    }
+
+    else if(velocita_massima == macchina.velocita_massima && accelerazione <= macchina.accelerazione){
+        return true;
+    }
+
+    return false;
+}
+
+class Gara{
+    vector<automobile> automobili;
+    float lunghezza;
+
+    public:
+    Gara(float _lunghezza) : lunghezza(_lunghezza){}
+
+    void aggiungiAuto(const automobile& m);
+    void ordineArrivo();
+
+
+};
+
+void Gara::aggiungiAuto(const automobile& m){
+        automobili.push_back(m);
+}
+
+
+void Gara::ordineArrivo(){
+    vector<pair<float, string>> temp;
+    for(int i=0; i<automobili.size(); ++i){
+        float T_max = ;
+    }
+
 }
