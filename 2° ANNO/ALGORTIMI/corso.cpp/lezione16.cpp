@@ -2,7 +2,7 @@
 
 **IL PROBLEMA DELLA RICERCA DI UN ELEMENTO IN UN INSIEME**
 
-- Riceca lineare O(n) - nessun prerequisitp
+- Riceca lineare O(n) - nessun prerequisito
 - Ricerca binaria O(log n) - prerequisito: valori ordinati, accesso diretto
 
 >### Ricerca per chiave e accesso diretto
@@ -22,7 +22,7 @@ Una collezione di coppie *<chiave, valore>* si cerca per chiave. Le chiavi sono 
 
 ### Studenti senza matricola: il codice fiscale
 
-Il CF identifica lo studente ma non è numerico, quindi va convertito in un numero. L’idea è una *funzione di hash: trasformo ogni lettera nel suo codice **ASCII, lo moltiplico per la sua **posizione* e sommo i risultati. La posizione serve perché, con la sola somma, due CF con le stesse lettere in ordine diverso darebbero lo stesso valore.
+Il CF identifica lo studente ma non è numerico, quindi va convertito in un numero. L’idea è una *funzione di hash: trasformo ogni lettera nel suo codice ASCII, lo moltiplico per la sua posizione* e sommo i risultati. La posizione serve perché, con la sola somma, due CF con le stesse lettere in ordine diverso darebbero lo stesso valore.
 
 Ci sono due strategie estreme.
 
@@ -194,7 +194,7 @@ vector<T> compatta(const vector<T>& v){
 
     for(int i = 0; i<v.size(); ++i){
 
-        if (!seen(v[i])) {
+        if (!seen[v[i]]) {
             result.push_back(v[i]);
             seen[v[i]] = true;
         }

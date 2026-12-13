@@ -17,10 +17,11 @@ Tab.hash <matricola, indice>
 
 Associo la posizione dello studente con la matricola/cf. Due modalità di ricerca.
 
+
 ```cpp
 #include <iostream>
 #include <vector>
-#include <stirng>
+#include <string>
 #include <unordered_map>
 #include <map>
 using namespace std;
@@ -30,7 +31,7 @@ class Studente{ // facciamo un semplice esempio, queste cose dovrebbero andare n
         int matricola;
         string CF;
         string nome;
-}
+};
 
 
 int main(){
@@ -40,14 +41,14 @@ int main(){
 
     for (int i = 0; i<3; ++i){
 
-        cin>>m>>cf>>nome;
+        cin>>m>>cf>>nome;  // bisogna dichiararli
         Studente s; s.matricola = m; s.CF=cf; s.nome= nome;
 
         archivio.push_back(s);
     }
 
     for(int i=0; i<3; ++i){
-        cout<<archivio[pos].matricola<<" "<<archivio[i].cf<<" "<< archivio[i].nome<<endl;
+        cout<<archivio[i].matricola<<" "<<archivio[i].cf<<" "<< archivio[i].nome<<endl;
     }
 
     // costruiamo gli indici da zero
@@ -97,7 +98,7 @@ m[nomecitta] è il numero di abitanti
 supponiamo di voler memorizzare le distanze (in km tra coppie di città)  
 
 ### **PASSO 1**
-come rappresento le amtrici (in generale anche senza hash map) ?  
+come rappresento le matrici (in generale anche senza hash map) ?  
 vector<vector<int>> mat
 
 mat è un vector di vector  
