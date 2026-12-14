@@ -250,3 +250,130 @@ unordered_map<string, int> indice_cf;        // CF → posizione
 - indice_matricola usa map (albero bilanciato, chiavi ordinate, ricerca O(log n)).
 - indice_cf usa unordered_map (tabella hash, nessun ordine, ricerca O(1)).
 
+
+```cpp
+indice_matricola[archivio[i].matricola] = i;
+```
+
+Questa riga fa due cosa insieme:
+- **Se la chiave non esiste**, operator[] la **crea** con valore di default (0 per int) e restituisce un riferimento a quel valore. Poi l'assegnazione = 1 lo imposta a i.
+- **Se la chiave esiste già**, operator[] restituisce un riferimento al valore esistente e lo sovrascrive con i.
+
+
+```cpp
+if (indice_matricola.find(m) != indice_matricola.end())
+```
+
+- **find(m)** restituisce un **iteratore** all'elemento con chiave m, se esiste; altrimenti restituisce end().
+- **end()** è un iteratore speciale che indica "oltre l'ultimo elemento": non punto a un elemento valido.
+- Quindi il confronto **!= end()** significa "non ho trovato la chiave".
+
+Questo è il modo**corretto** di cercare una chiave in una mappa senza creare chiavi per sbaglio.
+
+
+```cpp
+for (auto it = indice_matricola.begin(); it != indice_matricola.end(); ++it);
+```
+
+Scorre tutti gli elementi della mappa:
+- begin() è l'iteratore al primo elemento;
+- end() è "oltre l'ultimo";
+- ++it passa al successivo; 
+- it -> first è la chiave, it -> second è il valore. 
+
+Per **map**, l'ordine di scorrimento è **crescente per chiave** (perché è un albero bilanciato).
+Per **unordered_map**, l'ordine è **arbitrario** (dipende della hash).
+
+
+#### map vs unordered_map in questo esempio
+- **indice_matricola** è map<int, int>: chiavi ordinate, ricerca O(log n), scorrimento in ordine.
+- **indice_cf** è **unorderd_map<string, int>**: nessun ordine, ricerca O(1) medio, scorrimento arbitrario.
+
+Per un indice, **unordered_map** è di solito la scelta migliore per la velocità. Map si usa se ti serve scorrere le chiavi in ordine (es. "stampa tutte le matricole in ordine crescente").
+
+
+### Indicizzare con qualunque tipo: l'idea delle matrici "con chiavi"
+
+##### Il problema
+Una **matrice** è una tabella a due dimensioni. In C++ si rappresenta con:
+
+```cpp
+vector<vector<int>> mat;
+```
+
+- **mat** è un vector di vector.
+- **mat[i]** è la riga i: un vector int.
+- **mat[i]-[j]** è l'elemento alla riga i, colonna j.
+
+Gli indici i e j sono **interi** da 0 a rows-1 e o a cols-1.
+
+#### L'idea: indici che non sono interi
+Gli appunti si chiedono: **e se volessi usare stringhe come indici?** Per esempio, una matrice delle distanze tra città:
+
+```cpp
+distanze["cosenza"]["roma"]   // vorrei scrivere questo
+```
+
+Qui gli "indici" non sono numeri, ma nomi di città. Non posso usare vector<vector<int'>>, perché il vector si indicizza con interi.
+
+#### La soluzione: una mappa con chiave composta
+Uso una **unordered_map** la cui **chiave** è una **coppia** (città di partenza, città di arrivo) e il **valore** è la distanza:
+
+```cpp
+unordered_map<pair<string, string>, int> distanze;
+distanze[{"cosenza", "roma"}] = 500;
+```
+
+Questo funzione concettualmente, ma c'è un problema tecnico: unordered_map ha bisogno di una **funzione hash** per il tipo di chiave. Per pair<string, string> non esiste una **hash** standard. Quindi dobbiamo **fornirla noi**. E' esattamente quello che fa la **SparseMatrix**.
+
+#### Matrice sparse con tabella hash
+##### Cos'è una matrice sparsa
+Una **matrice sparsa** è una matrice in cui **la maggior parte delle celle è zero** ( o un valore "di default"). Solo poche celle hanno valori significativi.
+
+Esempio: una matrice 1000x1000 (un milione di celle) in cui solo 500 celle hanno valori diversi da zero. Se la memorizzi come vector<vector<int'>>, occupi un milione di interi anche se 999.500 sono zeri inutili. Spreco enorme.
+
+#### Soluzione 1: vector di liste
+
+```cpp
+vector<list<pair<int, Tipoval>>> 
+```
+
+L'idea: per ogni riga, una liste di coppie (colonna, valore), solo per le colonne non nulle. Le colonne a zero non compaiono.
+
+
+#### Soluzione 2: tabella hash con chiave (riga, colonna)
+Uso una **unordered_map** con chiave **pair<int, int>** (riga, colonna) e valore il contenuto della cella. Solo le celle non nulle sulla mappa.
+
+```cpp
+unordered_map<pair<int,int>, T, PairHash> m;
+```
+ 
+- chiave: (r, c);
+- Valore: il contenuto della cella
+- Se una cella non è nella mappa, il suo valore è zero (default).
+
+Questo è il senso della **SparseMatrix**.
+
+
+#### Spiegazione del programma SparseMatrix
+
+```cpp
+struct PairHash {
+    int operator()(const pair<int, int> &p) {
+        return p.first + 31 * p.second;
+    }
+};
+```
+
+Questo è un functor: una struct che definisce **operator()**, cioè si comporta come una funzione. **PairHash ph; ph({2,3}) restituisce 2 + 31 x 3 = 95**
+
+Serve perchè **unordered_map** ha bisogno di una funzione hash per la chiave. Per pair<int, int> non c'è una hash standard, quindi gliela forniamo noi come terzo parametro del template:
+
+```cpp
+unordered_map<pair<int,int>, T, PairHash> m;
+//            chiave,        valore, hash
+```
+
+La formula di prima è una combinazione lineare dei due interi. Il 31 è un numero primo dispari scelto per "mescolare" bene i valori. Non è una hash perfetta (due coppie diverse possono dare lo stesso risultato), ma distribuisce ragionevolmente.
+
+

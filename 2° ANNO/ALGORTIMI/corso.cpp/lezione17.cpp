@@ -115,7 +115,7 @@ n. di valori significativi molto minore rispetto alle celle totali della matrice
 >Soluzione 1:
 
 vector<list<pair<int, Tipoval>>>
-
+ 
 >Soluzione 2:  
 con Tabella Hash
 
