@@ -27,14 +27,38 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "Appunti Unical EXCAW/RICERCA OPERATIVA EXCWA/teoria 5 ricerca.md"
+                "file": "Appunti Unical EXCAW/RICERCA OPERATIVA EXCWA/TEORIA 4 RICERCA.md"
               },
               "icon": "excalidraw-icon",
-              "title": "teoria 5 ricerca"
+              "title": "TEORIA 4 RICERCA"
+            }
+          },
+          {
+            "id": "c201fe7a29f59917",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Appunti Unical EXCAW/RICERCA OPERATIVA EXCWA/teoria 6.md"
+              },
+              "icon": "excalidraw-icon",
+              "title": "teoria 6"
+            }
+          },
+          {
+            "id": "7e971755ac2efa4e",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Appunti Unical EXCAW/BASE DI DATI EXCALIDAW/18 febbraio 2026.md"
+              },
+              "icon": "excalidraw-icon",
+              "title": "18 febbraio 2026"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -215,14 +239,16 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "e9a619a6be170624",
+  "active": "42ef9ac1f5fb38db",
   "lastOpenFiles": [
+    "Appunti Unical EXCAW/RICERCA OPERATIVA EXCWA/teoria 6.md",
+    "Appunti Unical EXCAW/BASE DI DATI EXCALIDAW/18 febbraio 2026.md",
+    "Appunti Unical EXCAW/RICERCA OPERATIVA EXCWA/TEORIA 4 RICERCA.md",
+    "Appunti Unical EXCAW/RICERCA OPERATIVA EXCWA/TEORIA 3 RICERCA OPERATIVA.md",
+    "Appunti Unical EXCAW/RICERCA OPERATIVA EXCWA/teoria 5 ricerca.md",
     "Appunti Unical EXCAW/programmazione/lezione 16.md",
     "Appunti Unical EXCAW/programmazione/lezione 15.md",
-    "Appunti Unical EXCAW/RICERCA OPERATIVA EXCWA/teoria 5 ricerca.md",
-    "Appunti Unical EXCAW/RICERCA OPERATIVA EXCWA/TEORIA 4 RICERCA.md",
     "Appunti Unical EXCAW/programmazione/lezione14.md",
-    "Appunti Unical EXCAW/RICERCA OPERATIVA EXCWA/TEORIA 3 RICERCA OPERATIVA.md",
     "Appunti Unical EXCAW/BASE DI DATI EXCALIDAW/Drawing 2026-11-18 08.49.23.excalidraw.md",
     "Appunti Unical EXCAW/Senza nome 1/Drawing 2026-11-25 10.01.54.excalidraw.md",
     "Appunti Unical EXCAW/RICERCA OPERATIVA EXCWA/laboratorio.md",
@@ -257,8 +283,6 @@
     "ALGORITMI EXCAWA",
     "file:C:/Users/pompe/OneDrive/Università Unical/2° ANNO/BASE DI DATI/BASE DI DATI EXCAW/ESERCITAZIONE2.excalidraw.md",
     "BASE DI DATI EXCALIDAW/ESERCITAZIONE2.excalidraw.md",
-    "file:C:/Users/pompe/OneDrive/Università Unical/2° ANNO/Appunti Unical EXCAW/BASE DI DATI EXCAW/ESERCITAZIONE2.excalidraw.md",
-    "BASE DI DATI EXCALIDAW",
-    "file:C:/Users/pompe/OneDrive/Università Unical/2° ANNO/Appunti Unical EXCAW/BASE DI DATI/ESERCITAZIONE2.excalidraw.md"
+    "BASE DI DATI EXCALIDAW"
   ]
 }
