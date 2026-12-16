@@ -1,7 +1,7 @@
 # LEZIONE 15
 **I CONTAINER STL**
 
->squence containers:
+>sequence containers:
 
 - array built-in -> accesso diretto
 - vector -> accesso diretto
